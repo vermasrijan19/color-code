@@ -1,0 +1,64 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* The app's own colors, from shared/src/Theme.kt */
+:root {
+  --surface: #fbf8ff; --text: #1b1b21; --quiet: #46464f; --line: #767680; --field: #fff; --accent: #4355b9;
+  --mono: "Martian Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #1f1f25; --text: #e4e1e9; --quiet: #c7c5d0; --line: #90909a; --field: #131318; --accent: #bac3ff; }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--surface); color: var(--text); font: 400 1.125rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+
+main { display: grid; grid-template-columns: minmax(21rem, 2fr) 3fr; }
+.steps { grid-column: 1; grid-row: 1; min-width: 0; }
+.stage { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; background: #000; }
+canvas { display: block; width: 100%; height: 100%; }
+
+section { min-height: 125vh; display: flex; flex-direction: column; justify-content: center; padding: 2rem clamp(1.5rem, 4vw, 4.5rem); }
+section:first-child, section:last-child { min-height: 100vh; }
+section > * { max-width: 27rem; width: 100%; }
+section > * + * { margin-top: 1rem; }
+
+h1, h2 { font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1; }
+h2 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.1; }
+strong { font-weight: 750; }
+code, dd { font-family: var(--mono); font-size: .8em; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+label { font-weight: 650; }
+section > label { margin-top: 2rem; }
+section > textarea { margin-top: .5rem; }
+textarea { padding: .75rem .875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--field); color: inherit; font: 400 1rem/1.6 var(--mono); resize: vertical; }
+.note { font-size: .9375rem; color: var(--quiet); }
+
+.example { display: flex; align-items: center; gap: 1rem; font: 500 1.5rem/1 var(--mono); }
+.bits { display: grid; grid-template-columns: repeat(8, auto); gap: 2px; padding: 6px; background: #000; }
+.bits i { width: 1.125rem; height: 1.125rem; background: #2c2c34; }
+.bits i.lit { background: #fff; }
+
+.key { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: .5rem 1.5rem; font-size: 1rem; }
+.key li { display: flex; align-items: center; gap: .625rem; }
+.key i { width: 1.25rem; height: 1.25rem; border: 1px solid var(--line); }
+
+dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+dl div:last-child { border-bottom: 1px solid var(--line); }
+dd { font-size: 1rem; }
+
+@media (max-width: 800px) {
+  body { font-size: 1.0625rem; }
+  main { display: block; }
+  .stage { height: 50vh; height: 50svh; z-index: 1; }
+  section { min-height: 90vh; padding: 1.5rem 1.25rem; }
+  section:first-child { min-height: 0; padding-bottom: 30vh; }
+  section:last-child { min-height: 50vh; min-height: 50svh; }
+  section > * + * { margin-top: .75rem; }
+  section > label { margin-top: 1.25rem; }
+  h1 { font-size: 2.25rem; }
+}

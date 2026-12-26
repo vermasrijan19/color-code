@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to color and back</title>
+<meta name="description" content="Scroll to follow a message into a three-color QR code, through a camera, and back out again.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="stage" role="img" aria-label="An animation of the step described in the text"></canvas>
+  </div>
+  <div class="steps">
+    <section>
+      <h1>Text to color and back</h1>
+      <p>Scroll to follow a message into a three-color QR code, through a camera, and out again.</p>
+      <label for="message">Your message</label>
+      <textarea id="message" rows="3" maxlength="240" spellcheck="false" autocomplete="off">Meet me at the old lighthouse at noon. Bring the blue map.</textarea>
+      <p class="note">Every step is worked out in your browser. What you type stays there.</p>
+    </section>
+    <section>
+      <h2>Cut in three</h2>
+      <p>The message is cut into three shares of about the same size. Each gets a label: the name of the format, which share it is, and a checksum of the whole message, <code data-live="checksum"></code>.</p>
+    </section>
+    <section>
+      <h2>Letters become squares</h2>
+      <p>Computers store text as bits. Each bit becomes a square, lit for 1 and dark for 0.</p>
+      <p class="example"><span data-live="letter"></span><span class="bits" id="bits" role="img"></span></p>
+    </section>
+    <section>
+      <h2>Squares become QR codes</h2>
+      <p>Each share fills an ordinary QR code, <span data-live="size"></span> squares on a side. The big corner squares help a camera find it. Spare squares let it survive about <span data-live="percent"></span>% damage.</p>
+      <p>A fixed pattern flips some of the squares on the way, so that no large area is all lit or all dark.</p>
+    </section>
+    <section>
+      <h2>Stacked as light</h2>
+      <p>The three codes are drawn over each other in red, green and blue. Where they overlap, the light adds up, so one square shows one of eight colors and carries three bits.</p>
+      <ul class="key">
+        <li><i style="background:#ff0"></i>red + green</li>
+        <li><i style="background:#f0f"></i>red + blue</li>
+        <li><i style="background:#0ff"></i>green + blue</li>
+        <li><i style="background:#fff"></i>all three</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Then a camera looks</h2>
+      <p>This one is simulated. Like a real one, it sees the code at an angle, a little blurred and noisy, and each color leaks into the others.</p>
+    </section>
+    <section>
+      <h2>Pulled apart, with mistakes</h2>
+      <p>The scanner finds the code, straightens it, and looks at red, green and blue one at a time.</p>
+      <p>Judged by brightness alone, <strong data-live="wrongBefore"></strong> of <span data-live="total"></span> squares come out wrong. They are outlined in white.</p>
+    </section>
+    <section>
+      <h2>Unmixing the colors</h2>
+      <p>The colors leaked the same way in every square. With so many squares to compare, the scanner can work out how, and undo it.</p>
+      <p>Now <strong data-live="wrongAfter"></strong> <span data-live="wrongAfterRest"></span></p>
+    </section>
+    <section>
+      <h2>Squares become letters</h2>
+      <p>Each layer is read as an ordinary QR code. The labels say which share goes where.</p>
+    </section>
+    <section>
+      <h2>And back</h2>
+      <p>The shares are joined and the checksum is worked out again. The scanner shows the message only if the two match.</p>
+      <dl>
+        <div><dt>On the label</dt><dd data-live="checksum"></dd></div>
+        <div><dt>Worked out again</dt><dd data-live="checksumRead"></dd></div>
+      </dl>
+      <p id="outcome"></p>
+      <p><a href="#message" id="again">Try another message</a></p>
+    </section>
+  </div>
+</main>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
