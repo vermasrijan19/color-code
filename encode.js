@@ -261,6 +261,16 @@ function encode(text, version, level, isUtf8) {
   }
 }
 
+/** [text], which must be ASCII, as one ordinary QR code, or null if it is too long. */
+export function makePlainCode(text) {
+  const level = LEVELS.find(it => it.name === 'M')
+  for (let version = 1; version <= MAX_VERSION; version++) {
+    const needed = 4 + (version < 10 ? 8 : 16) + text.length * 8
+    if (needed <= dataCodewords(version, level) * 8) return encode(text, version, level, false)
+  }
+  return null
+}
+
 /** The three layers of [text], with the strongest error correction that fits, as the app does it. */
 export function makeCode(text) {
   const parts = split(text)

@@ -15,6 +15,7 @@
 <main>
   <div class="stage">
     <canvas id="stage" role="img" aria-label="An animation of the step described in the text"></canvas>
+    <video id="camera" playsinline muted hidden aria-label="What the camera sees"></video>
   </div>
   <div class="steps">
     <section>
@@ -76,9 +77,24 @@
       <p id="outcome"></p>
       <p><a href="#message" id="again">Try another message</a></p>
     </section>
+    <section id="scan">
+      <h2>Now with a real camera</h2>
+      <p class="wide">The big code is your message. To scan it, open this page on your phone: point the phone’s camera app at the small code.</p>
+      <canvas class="wide" id="link" role="img" aria-label="A QR code with the address of this page"></canvas>
+      <p class="narrow">Open this page on a computer or another phone, then point this one at the big color code there.</p>
+      <div class="buttons">
+        <button type="button" id="start">Start the camera</button>
+        <button type="button" id="choose" class="plain">Scan a picture</button>
+        <input type="file" id="picture" accept="image/*" hidden>
+      </div>
+      <p id="status" role="status"></p>
+      <p id="scanned" hidden></p>
+      <p class="note">Pictures and video stay on your device.</p>
+    </section>
   </div>
 </main>
 <script src="vendor/jsQR.js"></script>
 <script type="module" src="main.js"></script>
+<script type="module" src="live.js"></script>
 </body>
 </html>

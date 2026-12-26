@@ -230,7 +230,7 @@ function locate({ side, planes }) {
     if (!found) continue
     const corners = ['topLeftCorner', 'topRightCorner', 'bottomRightCorner', 'bottomLeftCorner']
       .map(name => [found.location[name].x * scale, found.location[name].y * scale])
-    return { corners, size: found.version * 4 + 17 }
+    return { corners, size: found.version * 4 + 17, text: found.text }
   }
   return null
 }
@@ -245,7 +245,7 @@ function halved(plane, side) {
 }
 
 /** Everything seen on the way from a photo back to the text, or null if no code was found in it. */
-function scan(photo) {
+export function scan(photo) {
   const found = locate(photo)
   if (!found) return null
   const { size } = found
@@ -256,7 +256,7 @@ function scan(photo) {
     const { plane, side } = cleanPlane(colors, layer, size)
     return readPlane(plane, side)?.text ?? null
   })
-  return { photo, seen, guess, colors, raws, text: combine(raws) }
+  return { photo, seen, guess, colors, raws, direct: found.text, text: combine(raws) }
 }
 
 /** Films the code until a frame can be read, as the app does; each frame is a little steadier. */

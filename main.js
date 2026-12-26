@@ -343,7 +343,15 @@ function draw(place) {
     drawWrong(1 - during(t, .5, 1))
   } else if (step === 7 && t === 0) drawLayers(found, 1)
   else if (step === 7) drawText(read, 3 - 2 * t)
-  else drawText(read, 1 - t)
+  else if (step === 8) drawText(read, 1 - t)
+  else {
+    if (t < .5) drawText(read, 0)
+    g.fillStyle = `rgb(0 0 0 / ${during(t, 0, .5)})`
+    g.fillRect(0, 0, W, H)
+    g.globalAlpha = during(t, .5, 1)
+    if (t > .5) drawLayers(clean, 0)
+    g.globalAlpha = 1
+  }
 }
 
 // ---- Scrolling
