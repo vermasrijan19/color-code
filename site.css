@@ -26,9 +26,11 @@ section:first-child, section:last-child { min-height: 100vh; }
 section > * { max-width: 27rem; width: 100%; }
 section > * + * { margin-top: 1rem; }
 
-h1, h2 { font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, h3 { font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1; }
 h2 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.1; }
+h3 { font-size: 1.25rem; line-height: 1.2; }
+section > h3 { margin-top: 2.5rem; }
 strong { font-weight: 750; }
 code, dd { font-family: var(--mono); font-size: .8em; }
 a { color: var(--accent); text-underline-offset: .2em; }
@@ -43,9 +45,10 @@ textarea { padding: .75rem .875rem; border: 1px solid var(--line); border-radius
 .narrow { display: none; }
 section > #link { width: 8.5rem; height: auto; image-rendering: pixelated; }
 .buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
-button { min-height: 2.75rem; padding: .5rem 1.125rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--surface); font: 650 1rem/1.2 "Schibsted Grotesk", system-ui, sans-serif; cursor: pointer; }
+button, .button { min-height: 2.75rem; padding: .5rem 1.125rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--surface); font: 650 1rem/1.2 "Schibsted Grotesk", system-ui, sans-serif; cursor: pointer; }
+.button { display: inline-flex; align-items: center; text-decoration: none; }
 button.plain { background: none; color: var(--accent); }
-button:hover { text-decoration: underline; text-underline-offset: .2em; }
+button:hover, .button:hover { text-decoration: underline; text-underline-offset: .2em; }
 #status:empty { display: none; }
 #scanned { padding: .75rem .875rem; background: #000; color: #fff; font: 500 1rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 
